@@ -1,0 +1,150 @@
+:root {
+  --sidebar-width: 300px;
+  --header-height: 60px;
+  --bg-color: #f5f5f7;
+  --editor-bg: #ffffff;
+  --accent-color: #007aff;
+  --text-primary: #1d1d1f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-color);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  height: var(--header-height);
+  background: #fff;
+  border-bottom: 1px solid #d2d2d7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 100;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.theme-selector {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-export {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.btn-export:hover {
+  opacity: 0.9;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.editor-pane, .preview-pane {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  position: relative;
+}
+
+.editor-pane {
+  border-right: 1px solid #d2d2d7;
+  background: var(--editor-bg);
+}
+
+.markdown-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 30px;
+  font-family: "SF Mono", "Monaco", "Inconsolata", monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  color: #333;
+}
+
+.preview-pane {
+  padding: 40px;
+  background: #fff;
+}
+
+/* Themes Wrapper */
+.theme-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Theme: GitHub */
+.theme-github {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+.theme-github h1, .theme-github h2 { border-bottom: 1px solid #eaecef; padding-bottom: .3em; margin-top: 24px; margin-bottom: 16px; }
+.theme-github code { background-color: rgba(27,31,35,.05); padding: .2em .4em; border-radius: 3px; }
+.theme-github pre { background-color: #f6f8fa; padding: 16px; border-radius: 6px; overflow: auto; }
+
+/* Theme: Moderno */
+.theme-moderno {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.8;
+  color: #2c3e50;
+}
+.theme-moderno h1 { font-size: 2.5rem; color: #34495e; margin-bottom: 2rem; }
+.theme-moderno p { margin-bottom: 1.5rem; }
+.theme-moderno blockquote { border-left: 4px solid #3498db; padding-left: 1rem; font-style: italic; color: #7f8c8d; }
+
+/* Theme: Acadêmico */
+.theme-academico {
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.6;
+  text-align: justify;
+}
+.theme-academico h1 { text-align: center; text-transform: uppercase; margin-bottom: 2rem; font-size: 1.5rem; }
+.theme-academico h2 { border-bottom: 1px solid #000; margin-top: 1.5rem; font-size: 1.2rem; }
